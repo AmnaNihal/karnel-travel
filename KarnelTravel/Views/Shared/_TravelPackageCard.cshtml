@@ -1,0 +1,30 @@
+﻿@model KarnelTravel.Models.TravelPackage
+
+<div class="col-md-4 mb-4">
+    <div class="card shadow-sm h-100">
+        <img src="~/uploads/@(string.IsNullOrEmpty(Model.ImageName) ? "default.jpg" : Model.ImageName)" 
+             class="card-img-top" 
+             style="height: 200px; object-fit: cover;" 
+             alt="@Model.PackageName" />
+
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title">@Model.PackageName</h5>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                    <p class="card-text text-truncate">@Model.Description</p>
+            }
+
+            @* Optional discount badge — based on your logic *@
+            @if (Model.Price > 0)
+            {
+                    <p class="badge bg-success mb-2">Discount: @Model.Price%</p>
+            }
+
+            <div class="mt-auto">
+                <a asp-controller="TravelPackage" asp-action="Details" asp-route-id="@Model.Id" 
+                   class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+        </div>
+    </div>
+</div>

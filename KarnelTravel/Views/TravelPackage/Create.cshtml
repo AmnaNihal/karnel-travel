@@ -1,0 +1,76 @@
+﻿@model KarnelTravel.Models.TravelPackage
+
+@{
+    ViewData["Title"] = "Create Travel Package";
+}
+
+<h2 class="mb-4">Create New Travel Package</h2>
+
+<form asp-action="Create" enctype="multipart/form-data" method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label asp-for="PackageName" class="form-label"></label>
+        <input asp-for="PackageName" class="form-control" />
+        <span asp-validation-for="PackageName" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Destination" class="form-label"></label>
+        <input asp-for="Destination" class="form-control" />
+        <span asp-validation-for="Destination" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Duration" class="form-label"></label>
+        <input asp-for="Duration" class="form-control" />
+        <span asp-validation-for="Duration" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div> 
+
+    <div class="col-md-6">
+        <label asp-for="Availability" class="form-label">Available?</label>
+        <input asp-for="Availability" class="form-check-input ms-2" type="checkbox" />
+    </div>
+
+
+    <div class="col-md-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Inclusions" class="form-label">Inclusions (comma-separated or list)</label>
+        <textarea asp-for="Inclusions" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Exclusions" class="form-label">Exclusions (comma-separated or list)</label>
+        <textarea asp-for="Exclusions" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="col-md-12">
+        <label asp-for="Itinerary" class="form-label">Itinerary (optional)</label>
+        <textarea asp-for="Itinerary" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ImgFile" class="form-label">Upload Cover Image</label>
+        <input asp-for="ImgFile" type="file" class="form-control" />
+        <span asp-validation-for="ImgFile" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Create Package</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,96 @@
+﻿@model SearchResultView
+
+@{ 
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Search Results";
+}
+
+<section class="container py-5">
+    <h2 class="mb-4 text-center">Search Results</h2>
+
+    @if (Model.Hotels?.Any() == true)
+    {
+        <h3>Hotels</h3>
+        <div class="row">
+            @foreach (var item in Model.Hotels)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="@item.ImagePath" class="card-img-top" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5>@item.Name</h5>
+                            <p>@item.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.Restaurants?.Any() == true)
+    {
+        <h3 class="mt-4">Restaurants</h3>
+        <div class="row">
+            @foreach (var item in Model.Restaurants)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="@item.ImagePath" class="card-img-top" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5>@item.Name</h5>
+                            <p>@item.Location</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.Resorts?.Any() == true)
+    {
+        <h3 class="mt-4">Resorts</h3>
+        <div class="row">
+            @foreach (var item in Model.Resorts)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="@item.ImagePath" class="card-img-top" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5>@item.Name</h5>
+                            <p>@item.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.TouristSpots?.Any() == true)
+    {
+        <h3 class="mt-4">Tourist Spots</h3>
+        <div class="row">
+            @foreach (var item in Model.TouristSpots)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="@item.ImagePath" class="card-img-top" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5>@item.Name</h5>
+                            <p>@item.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!Model.Hotels?.Any() == true &&
+    !Model.Restaurants?.Any() == true &&
+    !Model.Resorts?.Any() == true &&
+    !Model.TouristSpots?.Any() == true)
+    {
+        <div class="alert alert-warning text-center">
+            No results found for your search.
+        </div>
+    }
+</section>

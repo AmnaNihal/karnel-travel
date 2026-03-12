@@ -1,0 +1,115 @@
+﻿@model IEnumerable<TravelInfo>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Travel Info";
+}
+
+<!DOCTYPE html>
+    <html>
+    <head>
+
+    <style>
+        .travel-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .travel-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            }
+    </style>
+
+    </head>
+    <body>
+	
+        
+        
+        
+        <div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close">
+				<span class="icofont-close js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+
+
+
+	<div class="hero overlay">
+		<div class="img-bg rellax">
+			<img src="~/userassets/images/trv_hero.jpg" alt="Image" class="img-fluid" />
+		</div>
+		<div class="container">
+			<div class="row align-items-center justify-content-start">
+				<div class="col-lg-6 mx-auto text-center">
+					<h1 class="heading" data-aos="fade-up">Travel Information</h1>
+					<p data-aos="fade-up">Rides, Cars, Buses, whatever you need.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+    <div class="section">
+
+        <h2 class="text-center my-4">Explore Travel Guides & Info 🧭</h2>
+
+
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden travel-card position-relative">
+
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" class="card-img-top img-fluid" alt="@item.Title" style="object-fit: cover; height: 220px;">
+                            }
+
+                            <div class="card-body p-4">
+                                @{
+                                    var badgeClass = item.Category switch
+                                    {
+                                        "Hotel" => "bg-primary",
+                                        "Restaurant" => "bg-success",
+                                        "Resort" => "bg-warning text-dark",
+                                        "Tourist Spot" => "bg-info",
+                                        "General" => "bg-secondary",
+                                        _ => "bg-dark"
+                                    };
+                                }
+
+                                <span class="badge @badgeClass mb-2"><i class="bi bi-house-door-fill"></i>@item.Category</span>
+
+
+                                <h5 class="card-title fw-bold text-primary">@item.Title</h5>
+                                <p class="card-text text-muted">
+                                    @((item.Description?.Length > 120) ? item.Description.Substring(0, 120) + "..." : item.Description)
+                                </p>
+
+                                @if (item.Cost.HasValue)
+                                {
+                                    <p class="text-success fw-semibold">Estimated Cost: $@item.Cost</p>
+                                }
+
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+
+	</div>
+
+    </body>
+    </html>

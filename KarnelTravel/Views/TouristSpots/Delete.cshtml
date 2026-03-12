@@ -1,0 +1,28 @@
+﻿@model KarnelTravel.Models.TouristSpot
+
+@{ 
+    ViewData["Title"] = "Delete Tourist Spot";
+}
+
+<h1 class="mb-4 text-danger">Delete Tourist Spot</h1>
+
+<h4>Are you sure you want to delete this?</h4>
+<div class="card mb-3">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Name</h4>
+        <p class="card-text">@Model.Description</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+        <p><strong>Category:</strong> @Model.Category</p>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath" alt="Tourist Spot Image" class="img-fluid" style="max-width:300px;" />
+        }
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

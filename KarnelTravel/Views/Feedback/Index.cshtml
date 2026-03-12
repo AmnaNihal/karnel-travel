@@ -1,0 +1,46 @@
+﻿@model IEnumerable<KarnelTravel.Models.Feedback>
+
+@{ 
+   
+    ViewData["Title"] = "Feedback Inbox";
+}
+
+<h1 class="mb-4">Feedback Messages</h1>
+
+@if (!Model.Any())
+{
+        <div class="alert alert-info">No feedback messages yet.</div>
+}
+else
+{
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th> 
+                    <th>Rating</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>@item.Message</td> 
+
+                    <td class="text-center" style="font-size: 1.3rem;">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <span style="color:@(i <= item.Rating ? "gold" : "#ccc")">★</span>
+                        }
+                    </td>
+
+                            <td>@item.SubmittedAt.ToString("f")</td>
+                        </tr>
+            }
+            </tbody>
+        </table>
+}

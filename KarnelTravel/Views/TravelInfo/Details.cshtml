@@ -1,0 +1,57 @@
+﻿@model KarnelTravel.Models.TravelInfo
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Travel Info Details";
+}
+
+
+<div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close">
+            <span class="icofont-close js-menu-toggle"></span>
+        </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+</div>
+
+
+
+
+<div class="hero overlay">
+    <div class="img-bg rellax">
+        <img src="~/userassets/images/hero_5 (2).jpg" alt="Image" class="img-fluid" />
+    </div>
+    <div class="container">
+    </div>
+</div>
+
+
+
+
+
+
+<div class="section">
+    <div class="container">
+        <h1 class="mb-4">Travel Information Details</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="card-title">@Model.Title</h4>
+                <p class="card-text">@Model.Description</p>
+                <p><strong>Category:</strong> @Model.Cost</p>
+
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="Tourist Spot Image" class="img-fluid" style="max-width:300px;" />
+                }
+
+                <div class="mt-4">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

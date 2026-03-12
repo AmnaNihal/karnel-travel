@@ -1,0 +1,85 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|c:\\users\\administrator\\onedrive\\desktop\\c# .net framework\\karnel travel\\karneltravel\\karneltravel\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|solutionrelative:karneltravel\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|c:\\users\\administrator\\onedrive\\desktop\\c# .net framework\\karnel travel\\karneltravel\\karneltravel\\views\\shared\\_userlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|solutionrelative:karneltravel\\views\\shared\\_userlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|c:\\users\\administrator\\onedrive\\desktop\\c# .net framework\\karnel travel\\karneltravel\\karneltravel\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|solutionrelative:karneltravel\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|c:\\users\\administrator\\onedrive\\desktop\\c# .net framework\\karnel travel\\karneltravel\\karneltravel\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07BF1145-23D4-4A30-B775-B17468BB9E80}|KarnelTravel\\KarnelTravel.csproj|solutionrelative:karneltravel\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "KarnelTravel\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "KarnelTravel\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T16:07:44.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_UserLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_UserLayout.cshtml",
+              "RelativeDocumentMoniker": "KarnelTravel\\Views\\Shared\\_UserLayout.cshtml",
+              "ToolTip": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_UserLayout.cshtml",
+              "RelativeToolTip": "KarnelTravel\\Views\\Shared\\_UserLayout.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAAJIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T15:59:43.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "KarnelTravel\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "KarnelTravel\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T15:59:41.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "KarnelTravel\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\Administrator\\OneDrive\\Desktop\\C# .Net Framework\\Karnel Travel\\KarnelTravel\\KarnelTravel\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "KarnelTravel\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T15:59:28.408Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

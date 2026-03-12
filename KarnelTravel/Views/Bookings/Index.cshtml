@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Booking>
+
+@{ 
+    ViewData["Title"] = "All Bookings";
+}
+
+<h2 class="my-4 text-center">📋 All Travel Bookings</h2>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>#</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>People</th>
+            <th>Travel Date</th>
+            <th>Booked At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            int count = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@count++</td>
+                    <td>@item.UserName</td>
+                    <td>@item.Email</td>
+                    <td>@item.PeopleCount</td>
+                    <td>@item.TravelDate.ToShortDateString()</td>
+                    <td>@item.BookedAt.ToString("g")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">No bookings available.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - Karnel Travel Guide</title>
+	
+
+	<!-- Required meta tags -->
+
+	<meta name="author" content="Untree.co">
+	<link rel="shortcut icon" href="~/userassets/favicon.png">
+
+	<meta name="description" content="" />
+	<meta name="keywords" content="bootstrap, bootstrap5" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="~/userassets/fonts/icomoon/style.css">
+	<link rel="stylesheet" href="~/userassets/fonts/flaticon/font/flaticon.css">
+
+	<link rel="stylesheet" href="~/userassets/css/tiny-slider.css">
+	<link rel="stylesheet" href="~/userassets/css/aos.css">
+	<link rel="stylesheet" href="~/userassets/css/flatpickr.min.css">
+	<link rel="stylesheet" href="~/userassets/css/glightbox.min.css">
+	<link rel="stylesheet" href="~/userassets/css/style.css"> 
+
+
+
+	<style>
+
+
+		.site-nav .site-navigation .site-menu > li.cta-button a {
+			padding: 6px 20px;
+			background-color: rgba(3, 2, 23, 1);
+			color: #fff;
+			border-radius: 30px;
+			border: 2px solid rgba(3, 2, 23, 1);
+		}
+
+			.site-nav .site-navigation .site-menu > li.cta-button a:hover {
+				background-color: rgba(3, 2, 23, 0.85); /* slightly lighter on hover */
+				color: #ffffff;
+				background: transparent;
+				border: 2px solid rgba(255, 255, 255, 0.2);
+			}
+
+
+		.site-nav {
+			backdrop-filter: blur(10px);
+			color: black; 
+			padding-top: 20px;
+			padding-bottom: 20px;
+		}
+
+
+	</style>
+
+
+
+
+
+</head>
+
+
+<body>
+	<header>
+		<div class="site-mobile-menu site-navbar-target">
+			<div class="site-mobile-menu-header">
+				<div class="site-mobile-menu-close">
+					<span class="icofont-close js-menu-toggle"></span>
+				</div>
+			</div>
+			<div class="site-mobile-menu-body"></div>
+		</div>
+
+		<nav class="site-nav mt-3">
+			<div class="container">
+
+				<div class="site-navigation">
+					<div class="row">
+						<div class="col-6 col-lg-3">
+							<a asp-controller="Home" asp-action="Index" class="logo m-0 float-start">Karnel Travels</a>
+						</div>
+						<div class="col-lg-6 d-none d-lg-inline-block text-center nav-center-wrap">
+							<ul class="js-clone-nav  text-center site-menu p-0 m-0">
+
+
+								<li class="active"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+
+								<li>
+									<a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+								</li> 
+
+								<li>
+									<a asp-area="" asp-controller="TravelInfo" asp-action="Public">Public Info</a>
+								</li>
+
+
+								<li>
+									<a asp-area="" asp-controller="Search" asp-action="Index">Search</a>
+								</li>
+
+								<li class="has-children">
+									<a href="#">Information</a>
+									<ul class="dropdown">
+										<li><a asp-controller ="Information" asp-action="Index">All Information</a></li>
+										<li><hr class="dropdown-divider"></li>
+										<li><a asp-controller="Information" asp-action="Hotels">Hotels</a></li>
+										<li><a asp-controller="Information" asp-action="Restaurants">Restaurants</a></li>
+										<li><a asp-controller="Information" asp-action="Resorts">Resorts</a></li>
+										<li><a asp-controller="Information" asp-action="TouristSpots">Tourist Spots</a></li>
+										<li><a asp-controller="Information" asp-action="TravelPackages">Travel Packages</a></li>
+										<li><a asp-controller="Information" asp-action="Transports">Transports</a></li>
+									</ul>
+								</li>
+
+								<li>
+									<a asp-area="" asp-controller="TravelPackage" asp-action="UserView">Packages</a>
+								</li>
+
+								<li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+
+							</ul>
+
+
+
+						</div>
+						<div class="col-6 col-lg-3 text-lg-end">
+							<ul class="js-clone-nav d-none d-lg-inline-block text-end site-menu ">
+
+								<li class="cta-button"> <partial name="_LoginPartial" /> </li>
+							</ul>
+
+							<a href="#" class="burger ms-auto float-end site-menu-toggle js-menu-toggle d-inline-block d-lg-none light" data-toggle="collapse" data-target="#main-navbar">
+								<span></span>
+							</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+
+		</nav>
+	</header>
+
+
+	<div class="w-100">
+		<main role="main" class="pb-3">
+			@RenderBody()
+		</main>
+	</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<script src="~/userassets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/userassets/js/tiny-slider.js"></script>
+	<script src="~/userassets/js/aos.js"></script>
+	<script src="~/userassets/js/navbar.js"></script>
+	<script src="~/userassets/js/counter.js"></script>
+	<script src="~/userassets/js/rellax.js"></script>
+	<script src="~/userassets/js/flatpickr.js"></script>
+	<script src="~/userassets/js/glightbox.min.js"></script>
+	<script src="~/userassets/js/custom.js"></script>
+
+	
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	@await RenderSectionAsync("Scripts", required: false)
+
+
+
+
+
+
+
+
+	<footer class="site-footer" style="background-color:aliceblue">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-lg-4">
+					<div class="widget">
+						 
+					
+                            <p>Your journey begins with us, were every trip is a story worth telling.</p>
+						
+						
+					</div>
+					<div class="widget">
+						<h3>Connect</h3>
+						<ul class="list-unstyled social">
+							<li><a href="#"><span class="icon-instagram"></span></a></li>
+							<li><a href="#"><span class="icon-twitter"></span></a></li>
+							<li><a href="#"><span class="icon-facebook"></span></a></li>
+							<li><a href="#"><span class="icon-linkedin"></span></a></li>
+							<li><a href="#"><span class="icon-pinterest"></span></a></li>
+							<li><a href="#"><span class="icon-dribbble"></span></a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="col-lg-2 ml-auto">
+					<div class="widget">
+						<h3>Links</h3>
+						<ul class="list-unstyled float-left links">
+							<li><a asp-area="" asp-controller="Home" asp-action="About">About us</a></li>
+							<li><a asp-area="" asp-controller="Home" asp-action="Search">Services</a></li>
+							<li class="nav-item">
+								<a asp-area="" asp-controller="Packages" asp-action="Index">Packages</a>
+							</li>
+
+							<li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="col-lg-2">
+					<div class="widget">
+						<h3>Company</h3>
+						<ul class="list-unstyled float-left links">
+							<li><a asp-area="" asp-controller="Home" asp-action="About">About us</a></li>
+							<li><a asp-area="" asp-controller="Home" asp-action="Search">Services</a></li>
+							<li><a href="#">News</a></li>
+							<li><a href="#">Careers</a></li>
+							<li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="col-lg-3">
+					<div class="widget">
+						<h3>Contact</h3>
+						<address>43 Raymouth Rd. Baltemoer, London 3910</address>
+						<ul class="list-unstyled links mb-4">
+							<li><a href="tel://11234567890">+1(123)-456-7890</a></li>
+							<li><a href="mailto:info@mydomain.com">info@mydomain.com</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div class="col-12 text-center">
+					<p class="mb-0"> 
+						&copy; 2025 <a class="nav-link text-primary" asp-controller="Home" asp-action="Index">Karnel Travel Guide</a>. All rights reserved.
+					</p>
+				</div>
+			</div>
+
+		</div>
+	</footer>
+
+
+
+
+
+
+</body>
+</html>

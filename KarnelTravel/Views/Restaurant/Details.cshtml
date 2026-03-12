@@ -1,0 +1,51 @@
+﻿@model KarnelTravel.Models.Restaurant
+
+@{ 
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Restaurant Details";
+}
+
+<div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close">
+            <span class="icofont-close js-menu-toggle"></span>
+        </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+</div>
+
+
+
+
+<div class="hero overlay">
+    <div class="img-bg rellax">
+        <img src="~/userassets/images/hero_5 (2).jpg" alt="Image" class="img-fluid" />
+    </div>
+    <div class="container">
+    </div>
+</div>
+
+
+
+<div class="section">
+    <div class="container">
+        <h1 class="mb-4">Restaurant Details</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="card-title">@Model.Name</h4>
+                <h6 class="card-subtitle mb-2 text-muted">@Model.Location</h6>
+                <h6 class="card-subtitle mb-2 text-muted">@Model.Availability</h6>
+                <h6 class="card-subtitle mb-2 text-muted">@Model.Rating</h6>
+                <p class="card-subtitle mb-2 text-muted">@Model.CuisineType</p>
+                <p><strong>AvgCostPerMeal:</strong> @Model.AvgCostPerMeal</p>
+
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="Restaurant Image" class="img-fluid" style="max-width:300px;" />
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

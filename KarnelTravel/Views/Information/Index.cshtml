@@ -1,0 +1,161 @@
+﻿@model InformationView
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Information Hub";
+}
+
+<!DOCTYPE html>
+    <html>
+    <head>
+    <style>
+        .travel-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .travel-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            }
+    </style>
+    </head>
+    <body>
+
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close">
+				<span class="icofont-close js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+
+
+
+	<div class="hero overlay">
+		<div class="img-bg rellax">
+			<img src="~/userassets/images/hero_5 (2).jpg" alt="Image" class="img-fluid" />
+		</div>
+		<div class="container">
+		</div>
+	</div>
+
+
+<div class="section">
+
+        <div class="container py-5">
+
+
+
+            <form method="get" asp-action="Index" class="mb-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="sortOrder" class="form-label">Sort By:</label>
+                        <select name="sortOrder" id="sortOrder" class="form-select" onchange="this.form.submit()">
+                            <option value="" class="text-secondary">-- Default --</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="name_asc">Name: A → Z</option>
+                            <option value="name_desc">Name: Z → A</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+
+
+
+
+
+            <h2 class="mb-4">New Hotels</h2>
+            <div class="row">
+                @{
+                    var hotels = ViewBag.Hotels as List<Hotel>;
+                }
+                @if (hotels != null)
+                {
+                    foreach (var item in hotels)
+                    {
+                        ViewBag.CardController = "Hotel";
+                        @await Html.PartialAsync("_Card", item)
+                    }
+                }
+
+
+            </div>
+
+            <h2 class="mb-4">Restaurants</h2>
+            <div class="row">
+                @{
+                    var restaurants = ViewBag.Restaurants as List<Restaurant>;
+                }
+                @if (restaurants != null)
+                {
+                    foreach (var item in restaurants)
+                    {
+                        ViewBag.CardController = "Restaurant";
+                        @await Html.PartialAsync("_Card", item)
+                    }
+                }
+
+            </div>
+
+            <h2 class="mb-4">Resorts</h2>
+            <div class="row">
+                @{
+                    var resorts = ViewBag.Resorts as List<Resort>;
+                }
+                @if (resorts != null)
+                {
+                    foreach (var item in resorts)
+                    {
+                        ViewBag.CardController = "Resort";
+                        @await Html.PartialAsync("_Card", item)
+                    }
+                }
+            </div>
+
+            <h2 class="mb-4">Tourist Spots</h2>
+            <div class="row">
+                @{
+                    var touristspots = ViewBag.TouristSpots as List<TouristSpot>;
+                }
+                @if (touristspots != null)
+                {
+                    foreach (var item in touristspots)
+                    {
+                        ViewBag.CardController = "TouristSpot";
+                        @await Html.PartialAsync("_Card", item)
+                    }
+                }
+            </div>
+
+
+            <div class="row">
+                @{
+                    var packages = ViewBag.TravelPackages as List<TravelPackage>;
+                }
+                @if (ViewBag.TravelPackages is List<TravelPackage> travelPackages)
+                {
+                    <h3 class="mt-4">Current Packages & Discounts</h3>
+                    <div class="row">
+                        @foreach (var item in travelPackages)
+                        {
+                            ViewBag.CardController = "TravelPackage";
+                            @await Html.PartialAsync("_TravelPackageCard", item)
+                        }
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+
+</div>
+
+
+    </body>
+    </html>

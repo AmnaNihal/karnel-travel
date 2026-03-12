@@ -1,0 +1,73 @@
+﻿@model IEnumerable<KarnelTravel.Models.Booking>
+
+@{ 
+    Layout = "_UserLayout";
+    ViewData["Title"] = "My Bookings";
+}
+
+
+
+
+<div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close">
+            <span class="icofont-close js-menu-toggle"></span>
+        </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+</div>
+
+
+
+
+<div class="hero overlay">
+    <div class="img-bg rellax">
+        <img src="~/userassets/images/hero_3.jpg" alt="Image" class="img-fluid" />
+    </div>
+    <div class="container">
+        <div class="row align-items-center justify-content-start">
+            <div class="col-lg-6 mx-auto text-center">
+                <h1 class="heading" data-aos="fade-up">My bookings</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="section">
+    <div class="container">
+        <h2 class="mb-4">My Bookings</h2>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">You haven’t booked anything yet.</div>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Package</th>
+                        <th>Destination</th>
+                        <th>Travel Date</th>
+                        <th>People</th>
+                        <th>Booked On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.TravelPackage?.PackageName</td>
+                            <td>@booking.TravelPackage?.Destination</td>
+                            <td>@booking.TravelDate.ToShortDateString()</td>
+                            <td>@booking.PeopleCount</td>
+                            <td>@booking.BookedAt.ToShortDateString()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>

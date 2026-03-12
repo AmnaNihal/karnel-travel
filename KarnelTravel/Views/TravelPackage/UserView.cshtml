@@ -1,0 +1,92 @@
+﻿@model IEnumerable<KarnelTravel.Models.TravelPackage>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Explore Travel Packages";
+}
+
+<!DOCTYPE html>
+    <html>
+    <head>
+     
+    </head>
+    <body>
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close">
+				<span class="icofont-close js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+
+
+
+	<div class="hero overlay">
+		<div class="img-bg rellax">
+			<img src="~/userassets/images/test.jpg" alt="Image" class="img-fluid" />
+		</div>
+		<div class="container">
+			<div class="row align-items-center justify-content-start">
+				<div class="col-lg-6 mx-auto text-center">
+					<h1 class="heading" data-aos="fade-up">Travel Packages</h1>
+					<p data-aos="fade-up">Want a full on ride with everything available..? Well, say no more.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+    @if (TempData["BookingSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["BookingSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    } 
+
+
+
+	<div class="section">
+		<div class="container">
+            <h2 class="mb-4">Explore Our Travel Packages</h2>
+		</div> 
+
+
+		<div class="container">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @foreach (var package in Model.Where(p => p.Availability))
+                {
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            @if (!string.IsNullOrEmpty(package.ImageName))
+                            {
+                                <img src="~/uploads/@package.ImageName" class="card-img-top" style="height: 180px; object-fit: cover;" alt="Package Image" />
+                            }
+                            else
+                            {
+                                <div class="bg-secondary text-white text-center p-4">No Image</div>
+                            }
+
+                            <div class="card-body">
+                                <h5 class="card-title text-secondary">@package.PackageName</h5>
+                                <p class="card-text text-muted">@package.Destination</p>
+                                <p class="card-text">@package.Duration</p>
+                                <p class="card-text fw-bold">@package.Price.ToString("C")</p>
+                            </div>
+
+                            <div class="card-footer text-end bg-white border-top-0">
+                                <a asp-action="Details" asp-route-id="@package.Id" class="btn btn-primary btn-sm">View Details</a>
+                                @* You can add a Book Now button if you connect bookings *@
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+		</div>
+	</div>
+
+    </body>
+    </html>

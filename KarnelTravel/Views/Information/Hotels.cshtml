@@ -1,0 +1,88 @@
+﻿@model IEnumerable<KarnelTravel.Models.Hotel>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Hotels";
+}
+
+<!DOCTYPE html>
+    <html>
+    <head>
+    <style>
+        .travel-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .travel-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            }
+    </style>
+    </head>
+    <body>
+
+
+    <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+            <div class="site-mobile-menu-close">
+                <span class="icofont-close js-menu-toggle"></span>
+            </div>
+        </div>
+        <div class="site-mobile-menu-body"></div>
+    </div>
+
+
+
+
+    <div class="hero overlay">
+        <div class="img-bg rellax">
+            <img src="~/userassets/images/hero_5 (2).jpg" alt="Image" class="img-fluid" />
+        </div>
+        <div class="container">
+        </div>
+    </div>
+
+
+
+        <div class="section"> 
+
+        <h2 class="text-center my-4">Browse Hotels 🏨</h2>
+
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @foreach (var hotel in Model)
+                {
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden travel-card position-relative">
+
+                            @if (!string.IsNullOrEmpty(hotel.ImagePath))
+                            {
+                                <img src="@hotel.ImagePath" class="card-img-top img-fluid" alt="@hotel.Name" style="object-fit: cover; height: 220px;" />
+                            }
+
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary mb-2"><i class="bi bi-building"></i> Hotel</span>
+
+                                <h5 class="card-title fw-bold text-secondary">@hotel.Name</h5>
+
+                                <p class="card-text text-muted">
+                                    @((hotel.Description?.Length > 120) ? hotel.Description.Substring(0, 120) + "..." : hotel.Description)
+                                </p>
+
+                                @if (hotel.PricePerNight > 0)
+                                {
+                                    <p class="text-success fw-semibold">Price Per Night: $@hotel.PricePerNight</p>
+                                }
+
+                                <a asp-controller="Hotel" asp-action="Details" asp-route-id="@hotel.Id" class="btn btn-primary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        </div>
+
+    </body>
+    </html>
